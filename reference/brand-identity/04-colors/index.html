@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novus Colors Visual Reference</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel-strong: #ffffff;
+      --ink: #171a2f;
+      --muted: #5c6371;
+      --line: #dce2ea;
+      --pink: #f5508c;
+      --blue: #50a0ff;
+      --violet: #7748ea;
+      --purple: #a56ef0;
+      --teal: #5cb8b6;
+      --amber: #f6ba64;
+      --coral: #e85d4a;
+      --charcoal: #323232;
+      --grey: #989898;
+      --cloud: #f3f5f8;
+      --light-gray: #f2f2f4;
+      --soft-white: #fafafc;
+      --shadow: 0 16px 44px rgba(23, 26, 47, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: Aptos, "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+    }
+    a { color: inherit; }
+    .wrap {
+      width: min(1400px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(220, 226, 234, 0.9);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+    .hero-copy {
+      padding: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+    .kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      line-height: 1.04;
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.9rem);
+      margin-bottom: 14px;
+      max-width: 12ch;
+    }
+    h2 { font-size: clamp(1.7rem, 2.2vw, 2.4rem); }
+    h3 { font-size: 1.1rem; }
+    p {
+      margin: 0 0 12px;
+      line-height: 1.65;
+      color: #2e3441;
+    }
+    .lead {
+      max-width: 68ch;
+      font-size: 1.05rem;
+      color: #394151;
+    }
+    .hero-aside {
+      display: grid;
+      gap: 12px;
+      padding: 18px;
+      align-content: start;
+    }
+    .stat-row {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--panel-strong);
+      border: 1px solid rgba(220, 226, 234, 0.9);
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.03em;
+    }
+    .stat span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .palette-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .swatch-band {
+      height: 66px;
+      border-radius: 18px;
+      border: 1px solid rgba(23, 26, 47, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .toc {
+      position: sticky;
+      top: 18px;
+      padding: 18px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(23, 26, 47, 0.05);
+      color: var(--ink);
+      border: 1px solid rgba(220, 226, 234, 0.95);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .nav {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .nav a:hover {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.8);
+    }
+    .main {
+      display: grid;
+      gap: 18px;
+    }
+    .section {
+      padding: 22px;
+    }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 60ch;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .palette-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .family-grid, .recipe-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(220, 226, 234, 0.95);
+      background: var(--panel-strong);
+      box-shadow: 0 10px 26px rgba(23, 26, 47, 0.05);
+    }
+    .swatch {
+      min-height: 124px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      background: var(--swatch);
+      color: var(--ink-override, #171a2f);
+      position: relative;
+    }
+    .swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .swatch .meta,
+    .family .meta,
+    .recipe .meta {
+      position: relative;
+      z-index: 1;
+    }
+    .swatch .name {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      letter-spacing: -0.02em;
+    }
+    .swatch .hex {
+      font-family: Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      display: inline-block;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(6px);
+    }
+    .swatch .role {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      max-width: 18ch;
+      line-height: 1.5;
+    }
+    .body {
+      padding: 12px 14px 14px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(23, 26, 47, 0.05);
+      color: #253041;
+      font-size: 0.82rem;
+    }
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dot);
+      border: 1px solid rgba(23, 26, 47, 0.12);
+      flex: 0 0 auto;
+    }
+    .color-run {
+      display: grid;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .color-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(220, 226, 234, 0.85);
+    }
+    .color-swatch {
+      height: 28px;
+      border-radius: 10px;
+      border: 1px solid rgba(23, 26, 47, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+    }
+    .color-label {
+      min-width: 0;
+    }
+    .color-label strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+    .color-label span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .color-hex {
+      font-family: Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: rgba(23, 26, 47, 0.06);
+      color: #253041;
+    }
+    .family {
+      padding: 18px;
+    }
+    .family h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+    .family ul, .notes ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      line-height: 1.6;
+      color: #2e3441;
+    }
+    .recipe {
+      padding: 18px;
+    }
+    .recipe h3 {
+      margin-bottom: 8px;
+      font-size: 1.22rem;
+    }
+    .bar {
+      display: flex;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(23, 26, 47, 0.08);
+      min-height: 50px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+      margin: 12px 0 14px;
+    }
+    .segment {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      min-width: 0;
+      padding: 10px 12px;
+      color: var(--ink-override, #171a2f);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      position: relative;
+    }
+    .segment + .segment {
+      box-shadow: inset 1px 0 0 rgba(255,255,255,0.22);
+    }
+    .segment small {
+      display: block;
+      opacity: 0.88;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 2px;
+    }
+    .recipe .use {
+      color: var(--muted);
+      margin: 0;
+    }
+    .recipe-legend {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .recipe-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(220, 226, 234, 0.8);
+    }
+    .recipe-item .chip-swatch {
+      width: 100%;
+      height: 22px;
+      border-radius: 8px;
+      border: 1px solid rgba(23, 26, 47, 0.08);
+      margin-bottom: 8px;
+    }
+    .recipe-item strong {
+      font-size: 0.84rem;
+      display: block;
+      letter-spacing: 0.02em;
+    }
+    .recipe-item .recipe-percent {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .note-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+    }
+    .system-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .system-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.68);
+      border: 1px solid rgba(220, 226, 234, 0.9);
+    }
+    .system-card .label {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      background: rgba(23, 26, 47, 0.05);
+      border: 1px solid rgba(220, 226, 234, 0.95);
+    }
+    .system-card a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(23, 26, 47, 0.18);
+    }
+    .system-card a:hover {
+      border-bottom-color: var(--pink);
+    }
+    .note {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid rgba(220, 226, 234, 0.9);
+    }
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    code {
+      font-family: Menlo, Consolas, monospace;
+      background: rgba(23, 26, 47, 0.06);
+      border-radius: 6px;
+      padding: 0.15em 0.4em;
+      font-size: 0.94em;
+    }
+    @media (max-width: 1120px) {
+      .hero, .layout, .palette-grid, .family-grid, .recipe-grid, .note-grid, .stat-row {
+        grid-template-columns: 1fr;
+      }
+      .toc { position: static; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 24px, 1400px); }
+      .hero-copy, .section, .toc { padding: 18px; }
+      h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+      .palette-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <section class="panel hero-copy">
+        <div class="kicker">04 Colors</div>
+        <h1>Novus color mix reference</h1>
+        <p class="lead">A visual map of the Novus palette, families, and mix recipes. This page makes the combinations easier to scan while the markdown files remain the source of truth.</p>
+        <div class="chips" aria-label="Primary palette cues">
+          <span class="chip"><span class="swatch-dot" style="--dot: var(--pink)"></span>Hot pink is the signature cue</span>
+          <span class="chip"><span class="swatch-dot" style="--dot: var(--charcoal)"></span>Charcoal anchors the system</span>
+          <span class="chip"><span class="swatch-dot" style="--dot: var(--teal)"></span>Accent colors add range</span>
+          <span class="chip"><span class="swatch-dot" style="--dot: var(--line)"></span>Neutrals keep it readable</span>
+        </div>
+      </section>
+      <aside class="panel hero-aside">
+        <div class="stat-row">
+          <div class="stat">
+            <strong>13</strong>
+            <span>named colors in the core palette</span>
+          </div>
+          <div class="stat">
+            <strong>6</strong>
+            <span>mix recipes for common layouts</span>
+          </div>
+        </div>
+        <div class="stat">
+          <strong style="font-size:1rem; margin-bottom:10px;">Palette strip</strong>
+          <div class="palette-strip" id="palette-strip" aria-label="palette preview strip"></div>
+        </div>
+        <div class="stat">
+          <strong style="font-size:1rem; margin-bottom:10px;">Reading order</strong>
+          <span>Start with the palette foundation, then use the mix recipes for layout decisions.</span>
+        </div>
+      </aside>
+    </header>
+
+    <div class="layout">
+      <aside class="panel toc">
+        <div class="tag">Contents</div>
+        <nav class="nav" style="margin-top:12px;">
+          <a href="#palette">Palette</a>
+          <a href="#families">Families</a>
+          <a href="#recipes">Mix Recipes</a>
+          <a href="#rules">Simple Rule</a>
+          <a href="#sources">Source Files</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <section class="panel section" id="palette">
+          <div class="section-head">
+            <div>
+              <div class="tag">Palette</div>
+              <h2 style="margin-top:10px;">Core colors by role</h2>
+            </div>
+            <p class="section-meta">The swatches below group the palette into primary colors, accents, and neutral support so the overall system is easier to read at a glance.</p>
+          </div>
+          <div class="grid palette-grid" id="palette-grid"></div>
+        </section>
+
+        <section class="panel section" id="families">
+          <div class="section-head">
+            <div>
+              <div class="tag">Families</div>
+              <h2 style="margin-top:10px;">Color families</h2>
+            </div>
+            <p class="section-meta">Each family is built around a lead set of colors and explains where that group is strongest.</p>
+          </div>
+          <div class="grid family-grid" id="family-grid"></div>
+        </section>
+
+        <section class="panel section" id="recipes">
+          <div class="section-head">
+            <div>
+              <div class="tag">Mix Recipes</div>
+              <h2 style="margin-top:10px;">Practical combinations</h2>
+            </div>
+            <p class="section-meta">These recipes are designed for quick visual decisions. The bars show the mix balance, while the notes explain the best use case.</p>
+          </div>
+          <div class="grid recipe-grid" id="recipe-grid"></div>
+        </section>
+
+        <section class="panel section" id="rules">
+          <div class="section-head">
+            <div>
+              <div class="tag">Simple Rule</div>
+              <h2 style="margin-top:10px;">How to keep the system controlled</h2>
+            </div>
+          </div>
+          <div class="note-grid">
+            <div class="note">
+              <h3>Default formula</h3>
+              <ul>
+                <li>One base color</li>
+                <li>One lead accent</li>
+                <li>One support accent</li>
+                <li>Neutrals do the rest</li>
+              </ul>
+            </div>
+            <div class="note">
+              <h3>Practical guardrail</h3>
+              <ul>
+                <li>Use Hot Pink when the brand needs to be unmistakable</li>
+                <li>Use Charcoal or White for structure</li>
+                <li>Use Blue, Violet, Teal, Amber, and Coral for energy</li>
+                <li>Keep the layout readable before adding more color</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel section" id="systems">
+          <div class="section-head">
+            <div>
+              <div class="tag">Connected Systems</div>
+              <h2 style="margin-top:10px;">How color works with the rest of the brand</h2>
+            </div>
+            <p class="section-meta">This page is more useful when you can see how the palette supports the broader Novus system, not just the swatches themselves.</p>
+          </div>
+          <div class="system-grid">
+            <div class="system-card">
+              <span class="label">Positioning</span>
+              <h3>Color should reinforce a business-led tone.</h3>
+              <p>Use charcoal and white for calm structure, then add hot pink only when the brand needs a decisive accent. That keeps the page practical instead of decorative.</p>
+              <p><a href="../02-positioning/README.md">Open positioning</a></p>
+            </div>
+            <div class="system-card">
+              <span class="label">Typography</span>
+              <h3>Pair expressive color with editorial type.</h3>
+              <p>Fraunces and Aptos give the brand a strong headline and body rhythm. Color should support that hierarchy, not compete with it.</p>
+              <p><a href="../05-typography/README.md">Open typography</a></p>
+            </div>
+            <div class="system-card">
+              <span class="label">Visual Identity</span>
+              <h3>Use accents to support image and composition.</h3>
+              <p>The visual system already favors clean, bright, contemporary images. Color works best when it adds a controlled accent rather than taking over the frame.</p>
+              <p><a href="../06-visual/README.md">Open visual identity</a></p>
+            </div>
+            <div class="system-card">
+              <span class="label">Logos and Assets</span>
+              <h3>Keep contrast and clear space high.</h3>
+              <p>The logo system and asset files depend on readable contrast. Use the palette to protect logo clarity, then pull the actual files from the asset folder when needed.</p>
+              <p><a href="../03-logos/README.md">Open logos</a> and <a href="../09-assets/README.md">open assets</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel section" id="sources">
+          <div class="section-head">
+            <div>
+              <div class="tag">Source Files</div>
+              <h2 style="margin-top:10px;">Markdown remains the source of truth</h2>
+            </div>
+          </div>
+          <p>This visual page is a companion to the markdown files in the same folder.</p>
+          <p>
+            Open <code>README.md</code> for the folder map, <code>00-summary.md</code> for the short overview, and <code>03-mix-recipes.md</code> when you need the full combination logic.
+          </p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const palette = [
+      { name: 'Charcoal', hex: '#323232', role: 'base text, dark blocks, structural contrast', category: 'Primary Colors' },
+      { name: 'White', hex: '#FFFFFF', role: 'page background, negative space, open layouts', category: 'Primary Colors' },
+      { name: 'Hot Pink', hex: '#F5508C', role: 'signature CTA, brand cue, decisive highlights', category: 'Primary Colors' },
+      { name: 'Cloud Grey', hex: '#F3F5F8', role: 'soft page background, quiet panels, spacing', category: 'Primary Colors' },
+      { name: 'Line', hex: '#DCE2EA', role: 'borders, rules, table lines, quiet structure', category: 'Primary Colors' },
+      { name: 'Electric Blue', hex: '#50A0FF', role: 'tech signal, energy, links, clarity', category: 'Core Accents' },
+      { name: 'Violet', hex: '#7748EA', role: 'innovation, motion, deeper contrast', category: 'Core Accents' },
+      { name: 'Soft Purple', hex: '#A56EF0', role: 'secondary sparkle, lighter creative emphasis', category: 'Core Accents' },
+      { name: 'Teal', hex: '#5CB8B6', role: 'process, connection, flow, practical movement', category: 'Core Accents' },
+      { name: 'Amber', hex: '#F6BA64', role: 'proof, warmth, milestones, value cues', category: 'Core Accents' },
+      { name: 'Modern Coral', hex: '#E85D4A', role: 'alerts, motion, energizing emphasis', category: 'Core Accents' },
+      { name: 'Gray', hex: '#989898', role: 'secondary text, muted structure, balance', category: 'Core Accents' },
+      { name: 'Soft White', hex: '#FAFAFC', role: 'gentle background variation', category: 'Neutral Support' },
+      { name: 'Light Gray', hex: '#F2F2F4', role: 'panels, section breaks, soft fills', category: 'Neutral Support' }
+    ];
+
+    const families = [
+      {
+        title: 'Brand Pulse',
+        summary: 'The Novus signature family for lead moments, hero sections, and unmistakable brand cues.',
+        leads: [
+          { name: 'Hot Pink', hex: '#F5508C' },
+          { name: 'Charcoal', hex: '#323232' },
+          { name: 'White', hex: '#FFFFFF' }
+        ],
+        uses: ['hero sections', 'primary CTAs', 'launch moments', 'brand-led pages']
+      },
+      {
+        title: 'Tech Spectrum',
+        summary: 'Best for data-led narratives and systems thinking, with enough personality to stay distinct.',
+        leads: [
+          { name: 'Electric Blue', hex: '#50A0FF' },
+          { name: 'Violet', hex: '#7748EA' },
+          { name: 'Charcoal', hex: '#323232' }
+        ],
+        uses: ['data pages', 'technology stories', 'system diagrams', 'platform explainers']
+      },
+      {
+        title: 'Movement Loop',
+        summary: 'A practical, active family for workflows, process stories, and adoption journeys.',
+        leads: [
+          { name: 'Teal', hex: '#5CB8B6' },
+          { name: 'Electric Blue', hex: '#50A0FF' },
+          { name: 'White', hex: '#FFFFFF' }
+        ],
+        uses: ['process stories', 'adoption journeys', 'step-by-step layouts', 'workflow graphics']
+      },
+      {
+        title: 'Proof Glow',
+        summary: 'Useful when the page needs to signal outcomes, value, and milestone energy.',
+        leads: [
+          { name: 'Amber', hex: '#F6BA64' },
+          { name: 'Hot Pink', hex: '#F5508C' },
+          { name: 'Modern Coral', hex: '#E85D4A' },
+          { name: 'Charcoal', hex: '#323232' }
+        ],
+        uses: ['milestones', 'proof points', 'outcomes', 'value storytelling']
+      },
+      {
+        title: 'Signal Pop',
+        summary: 'Compact, high-energy combinations for social, alerts, and campaign tiles.',
+        leads: [
+          { name: 'Modern Coral', hex: '#E85D4A' },
+          { name: 'Hot Pink', hex: '#F5508C' },
+          { name: 'Electric Blue', hex: '#50A0FF' }
+        ],
+        uses: ['social tiles', 'alert moments', 'campaign graphics', 'small callouts']
+      },
+      {
+        title: 'Calm Support',
+        summary: 'A quieter family for dense layouts, tables, and long reading experiences.',
+        leads: [
+          { name: 'Gray', hex: '#989898' },
+          { name: 'Cloud Grey', hex: '#F3F5F8' },
+          { name: 'Light Gray', hex: '#F2F2F4' },
+          { name: 'Line', hex: '#DCE2EA' },
+          { name: 'White', hex: '#FFFFFF' }
+        ],
+        uses: ['dense layouts', 'tables', 'supporting notes', 'quiet bases']
+      }
+    ];
+
+    const recipes = [
+      {
+        title: 'Brand Hero',
+        note: 'For homepage hero, splash graphics, and first-impression layouts.',
+        segments: [
+          { name: 'Charcoal', hex: '#323232', share: 45 },
+          { name: 'White', hex: '#FFFFFF', share: 35 },
+          { name: 'Hot Pink', hex: '#F5508C', share: 15 },
+          { name: 'Electric Blue', hex: '#50A0FF', share: 5 }
+        ]
+      },
+      {
+        title: 'Tech Dash',
+        note: 'For product-style visuals, data cards, and system diagrams.',
+        segments: [
+          { name: 'Charcoal', hex: '#323232', share: 35 },
+          { name: 'White', hex: '#FFFFFF', share: 30 },
+          { name: 'Electric Blue', hex: '#50A0FF', share: 20 },
+          { name: 'Violet', hex: '#7748EA', share: 10 },
+          { name: 'Gray', hex: '#989898', share: 5 }
+        ]
+      },
+      {
+        title: 'Playful Flow',
+        note: 'For process graphics, adoption maps, and friendly but serious layouts.',
+        segments: [
+          { name: 'White', hex: '#FFFFFF', share: 40 },
+          { name: 'Teal', hex: '#5CB8B6', share: 20 },
+          { name: 'Electric Blue', hex: '#50A0FF', share: 20 },
+          { name: 'Hot Pink', hex: '#F5508C', share: 15 },
+          { name: 'Line', hex: '#DCE2EA', share: 5 }
+        ]
+      },
+      {
+        title: 'Proof And Reward',
+        note: 'For milestone slides, case proof, and outcome pages.',
+        segments: [
+          { name: 'Charcoal', hex: '#323232', share: 40 },
+          { name: 'White', hex: '#FFFFFF', share: 30 },
+          { name: 'Amber', hex: '#F6BA64', share: 12 },
+          { name: 'Modern Coral', hex: '#E85D4A', share: 8 },
+          { name: 'Hot Pink', hex: '#F5508C', share: 10 }
+        ]
+      },
+      {
+        title: 'Balanced Editorial',
+        note: 'For longer reading experiences and article-style layouts.',
+        segments: [
+          { name: 'Cloud Grey', hex: '#F3F5F8', share: 35 },
+          { name: 'White', hex: '#FFFFFF', share: 25 },
+          { name: 'Charcoal', hex: '#323232', share: 20 },
+          { name: 'Gray', hex: '#989898', share: 10 },
+          { name: 'Violet', hex: '#7748EA', share: 5 },
+          { name: 'Teal', hex: '#5CB8B6', share: 5 }
+        ]
+      },
+      {
+        title: 'Signal Pop',
+        note: 'For social graphics, alert cards, campaign tiles, and playful callouts.',
+        segments: [
+          { name: 'White', hex: '#FFFFFF', share: 45 },
+          { name: 'Hot Pink', hex: '#F5508C', share: 20 },
+          { name: 'Modern Coral', hex: '#E85D4A', share: 15 },
+          { name: 'Electric Blue', hex: '#50A0FF', share: 10 },
+          { name: 'Line', hex: '#DCE2EA', share: 10 }
+        ]
+      }
+    ];
+
+    function luminance(hex) {
+      const value = hex.replace('#', '');
+      const rgb = [0, 2, 4].map(i => parseInt(value.slice(i, i + 2), 16) / 255).map((c) => {
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+    }
+
+    function inkFor(hex) {
+      return luminance(hex) > 0.55 ? '#171a2f' : '#ffffff';
+    }
+
+    const paletteGrid = document.getElementById('palette-grid');
+    const familyGrid = document.getElementById('family-grid');
+    const recipeGrid = document.getElementById('recipe-grid');
+    const paletteStrip = document.getElementById('palette-strip');
+
+    paletteStrip.innerHTML = palette.slice(0, 6).map((item) => `
+      <div class="swatch-band" style="background:${item.hex};"></div>
+    `).join('');
+
+    paletteGrid.innerHTML = palette.map((item) => `
+      <article class="card">
+        <div class="swatch" style="--swatch:${item.hex}; background:${item.hex}; --ink-override:${inkFor(item.hex)};">
+          <div class="meta">
+            <div class="name">${item.name}</div>
+            <div class="hex">${item.hex}</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="tag">${item.category}</div>
+          <p style="margin-top:10px;">${item.role}</p>
+        </div>
+      </article>
+    `).join('');
+
+    familyGrid.innerHTML = families.map((family) => `
+      <article class="card family">
+        <h3>${family.title}</h3>
+        <p>${family.summary}</p>
+        <div class="chips" aria-label="${family.title} leads">
+          ${family.leads.map((lead) => `
+            <span class="chip">
+              <span class="swatch-dot" style="--dot:${lead.hex}"></span>
+              ${lead.name} ${lead.hex}
+            </span>
+          `).join('')}
+        </div>
+        <div class="meta">
+          <strong style="display:block; margin-top:14px;">Best for</strong>
+          <ul>
+            ${family.uses.map((use) => `<li>${use}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="color-run" aria-label="${family.title} color strip">
+          ${family.leads.map((lead) => `
+            <div class="color-row">
+              <div class="color-swatch" style="background:${lead.hex};"></div>
+              <div class="color-label">
+                <strong>${lead.name}</strong>
+                <span>${family.title}</span>
+              </div>
+              <div class="color-hex">${lead.hex}</div>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+    `).join('');
+
+    recipeGrid.innerHTML = recipes.map((recipe) => `
+      <article class="card recipe">
+        <h3>${recipe.title}</h3>
+        <div class="bar" aria-label="${recipe.title} color mix">
+          ${recipe.segments.map((segment) => `
+            <div class="segment" style="width:${segment.share}%; background:${segment.hex}; color:${inkFor(segment.hex)};">
+              <span>
+                <small>${segment.share}%</small>
+              </span>
+            </div>
+          `).join('')}
+        </div>
+        <p class="use">${recipe.note}</p>
+        <div class="recipe-legend" aria-label="${recipe.title} color legend">
+          ${recipe.segments.map((segment) => `
+            <div class="recipe-item">
+              <div>
+                <div class="chip-swatch" style="background:${segment.hex};"></div>
+                <strong>${segment.hex}</strong>
+                <div class="recipe-percent">${segment.share}%</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>

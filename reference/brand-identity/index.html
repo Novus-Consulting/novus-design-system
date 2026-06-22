@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novus Brand System Reference</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --panel: #fffdf9;
+      --ink: #171a2f;
+      --muted: #5b6270;
+      --line: #dce2ea;
+      --accent: #2f5f8f;
+      --accent-2: #2e6f6b;
+      --accent-3: #f5508c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Aptos, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(245, 80, 140, 0.08), transparent 30%),
+        radial-gradient(circle at bottom left, rgba(47, 95, 143, 0.08), transparent 28%),
+        var(--bg);
+    }
+    .wrap {
+      width: min(1380px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 24px;
+    }
+    .kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      line-height: 1.05;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2.8rem, 5vw, 4.8rem); margin-bottom: 16px; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.15rem; margin: 18px 0 10px; }
+    p { margin: 0 0 12px; line-height: 1.65; color: #2b3140; }
+    .lead { font-size: 1.08rem; color: #394151; max-width: 72ch; }
+    .panel,
+    .section,
+    .card {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid rgba(220, 226, 234, 0.85);
+      border-radius: 22px;
+      box-shadow: 0 14px 40px rgba(23, 26, 47, 0.06);
+    }
+    .panel { padding: 22px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card { padding: 18px 18px 16px; }
+    .footer {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 22px;
+    }
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+    .nav a {
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+    .nav a:hover {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.75);
+    }
+    .section {
+      padding: 22px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(47, 95, 143, 0.08);
+      color: var(--accent);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    ul {
+      margin: 0 0 14px 18px;
+      padding: 0;
+      line-height: 1.65;
+      color: #2b3140;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.96rem;
+    }
+    th, td {
+      border-top: 1px solid var(--line);
+      padding: 11px 10px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; }
+    code {
+      font-family: Menlo, Consolas, monospace;
+      background: rgba(23, 26, 47, 0.06);
+      border-radius: 6px;
+      padding: 0.15em 0.4em;
+      font-size: 0.94em;
+    }
+    .callout {
+      border-left: 3px solid var(--accent-3);
+      padding: 10px 12px;
+      background: rgba(245, 80, 140, 0.06);
+      border-radius: 14px;
+      color: #2b3140;
+    }
+    .mini {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 1080px) {
+      .hero, .layout, .cards { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 28px, 1380px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="kicker">Master Reference</div>
+        <h1>Novus Brand System</h1>
+        <p class="lead">One HTML reference for the full Novus brand system. Markdown remains the source of truth; this page is only for humans who want a single readable view with subsections for every folder.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-bottom:12px;">System Map</h3>
+          <div class="grid" style="gap:10px;">
+            <div class="card"><strong>01 Rules</strong><div class="footer">Folder contract and consistency rules.</div></div>
+            <div class="card"><strong>02 Positioning</strong><div class="footer">Story, voice, differentiators, and proof.</div></div>
+            <div class="card"><strong>03 Logos</strong><div class="footer">Official logo files and usage rules.</div></div>
+            <div class="card"><strong>04 Colors</strong><div class="footer">Palette, mix logic, and implementation.</div></div>
+            <div class="card"><strong>05 Typography</strong><div class="footer">Fraunces, Aptos, hierarchy, and spacing.</div></div>
+            <div class="card"><strong>06 Visual Identity</strong><div class="footer">Images, people, tone, and composition.</div></div>
+            <div class="card"><strong>07 Partners</strong><div class="footer">Partner notes and differentiation.</div></div>
+            <div class="card"><strong>08 Case Studies</strong><div class="footer">S&OP, promotion, and replenishment stories.</div></div>
+            <div class="card"><strong>09 Assets</strong><div class="footer">Logo, image, and banner files used by the system.</div></div>
+          </div>
+        </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel">
+        <div class="tag">Contents</div>
+        <div class="nav" style="margin-top:12px;">
+          <a href="#summary">00 Summary</a>
+          <a href="#rules">01 Rules</a>
+          <a href="#positioning">02 Positioning</a>
+          <a href="#logos">03 Logos</a>
+          <a href="#colors">04 Colors</a>
+          <a href="#typography">05 Typography</a>
+          <a href="#visual-identity">06 Visual Identity</a>
+          <a href="#partners">07 Partners</a>
+          <a href="#case-studies">08 Case Studies</a>
+          <a href="#assets">09 Assets</a>
+          <a href="#status">File Status</a>
+          <a href="#prompt">AI Usage Prompt</a>
+        </div>
+      </aside>
+
+      <main class="grid">
+        <section class="section" id="summary">
+          <div class="section-head">
+            <h2>00 Summary</h2>
+            <span class="tag">complete</span>
+          </div>
+          <p>The Novus brand system is split into one rules file, five core identity layers, and two support layers so each part stays easy for AI to read and reuse.</p>
+          <ul>
+            <li>Rules define the folder contract and consistency pattern.</li>
+            <li>Positioning tells the story and defines the voice.</li>
+            <li>Logos define the official mark files and how they are used.</li>
+            <li>Colors define the visual system and mix logic.</li>
+            <li>Typography defines the writing and layout tone.</li>
+            <li>Visual identity defines the image, people, and composition language.</li>
+            <li>Partners define partner-specific positioning and differentiation.</li>
+            <li>Case studies define Novus proof stories and use cases.</li>
+          </ul>
+        </section>
+
+        <section class="section" id="rules">
+          <div class="section-head">
+            <h2>01 Rules</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>Folder Contract</h3>
+          <ul>
+            <li><code>README.md</code> explains how to use the folder.</li>
+            <li><code>00-summary.md</code> gives the short overview.</li>
+            <li>Numbered files hold the actual source content.</li>
+            <li>Asset folders hold files, and only add an index README when the variants need explanation.</li>
+          </ul>
+          <h3>Decision Rules</h3>
+          <ul>
+            <li>Use the most specific folder first.</li>
+            <li>Do not invent new brand logic if the answer already exists.</li>
+            <li>Keep positioning, logos, colors, typography, visual identity, partners, and case studies in separate roles.</li>
+            <li>If a decision spans multiple disciplines, check all relevant folders before writing.</li>
+          </ul>
+          <h3>Writing Rules</h3>
+          <ul>
+            <li>Prefer short, direct section titles.</li>
+            <li>Keep each file focused on one job.</li>
+            <li>Avoid repeating the same content across README, summary, and content files.</li>
+            <li>Use <code>qa-notes.md</code> for review and checklist files.</li>
+            <li>Ask for clarification when a key fact or interpretation is missing.</li>
+          </ul>
+        </section>
+
+        <section class="section" id="positioning">
+          <div class="section-head">
+            <h2>02 Positioning</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>Who Novus is and what it believes</li>
+            <li>How Novus is different</li>
+            <li>How Novus should sound</li>
+            <li>What Novus should say and avoid saying</li>
+            <li>How to adapt the story across channels</li>
+          </ul>
+          <h3>Proof Points</h3>
+          <ul>
+            <li>Founded in 2015</li>
+            <li>More than 50 enterprise clients</li>
+            <li>More than 10 years of experience in xP&A and related transformation work</li>
+            <li>Regional coverage across Hong Kong, Mainland China, Taiwan, Singapore, and Thailand</li>
+            <li>Financial proof and credibility signals live in <code>07-proof-points.md</code></li>
+          </ul>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>00-summary.md</code></li>
+            <li><code>01-brand-story.md</code></li>
+            <li><code>02-mission-vision-values.md</code></li>
+            <li><code>03-differentiators.md</code></li>
+            <li><code>04-positioning-statement.md</code></li>
+            <li><code>05-audience-and-problems.md</code></li>
+            <li><code>06-message-pillars.md</code></li>
+            <li><code>07-proof-points.md</code></li>
+            <li><code>08-voice-and-tone.md</code></li>
+            <li><code>09-language-rules.md</code></li>
+            <li><code>10-channel-guidance.md</code></li>
+            <li><code>11-examples.md</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="logos">
+          <div class="section-head">
+            <h2>03 Logos</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>Official logo files</li>
+            <li>Logo usage and variant choice</li>
+            <li>Clear space and sizing</li>
+            <li>Do and don't rules</li>
+            <li>Examples and QA</li>
+          </ul>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>00-summary.md</code></li>
+            <li><code>01-logo-files.md</code></li>
+            <li><code>02-logo-usage.md</code></li>
+            <li><code>03-clear-space-and-sizing.md</code></li>
+            <li><code>04-do-dont.md</code></li>
+            <li><code>05-examples.md</code></li>
+            <li><code>06-qa-notes.md</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="colors">
+          <div class="section-head">
+            <h2>04 Colors</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>Exact hex values</li>
+            <li>Color families and mix logic</li>
+            <li>Usage by medium</li>
+            <li>Print references</li>
+            <li>PowerPoint mapping and QA</li>
+          </ul>
+          <h3>Core Palette</h3>
+          <ul>
+            <li>Brand Pink as the signature cue</li>
+            <li>Executive Ink as the base</li>
+            <li>Cloud Grey and Line as structural neutrals</li>
+            <li>Boardroom Blue, Teal, Gold, and Modern Coral as supporting accents</li>
+          </ul>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>00-summary.md</code></li>
+            <li><code>01-palette-foundation.md</code></li>
+            <li><code>02-color-families.md</code></li>
+            <li><code>03-mix-recipes.md</code></li>
+            <li><code>04-usage-by-medium.md</code></li>
+            <li><code>05-do-dont.md</code></li>
+            <li><code>06-examples.md</code></li>
+            <li><code>07-print-references.md</code></li>
+            <li><code>08-powerpoint-theme-mapping.md</code></li>
+            <li><code>09-qa-notes.md</code></li>
+            <li><code>10-review-notes.md</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="typography">
+          <div class="section-head">
+            <h2>05 Typography</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>Core Decision</h3>
+          <ul>
+            <li>Display / title font: Fraunces</li>
+            <li>Body font: Aptos</li>
+            <li>Fallbacks: Georgia for title fallback, Aptos / Segoe UI / Arial for body fallback</li>
+          </ul>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>Hierarchy and formatting rules</li>
+            <li>Usage by web, slides, and docs</li>
+            <li>Spacing and QA</li>
+          </ul>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>00-summary.md</code></li>
+            <li><code>01-font-families.md</code></li>
+            <li><code>02-hierarchy.md</code></li>
+            <li><code>03-formatting-rules.md</code></li>
+            <li><code>04-usage-by-medium.md</code></li>
+            <li><code>05-do-dont.md</code></li>
+            <li><code>06-examples.md</code></li>
+            <li><code>07-spacing.md</code></li>
+            <li><code>08-qa-notes.md</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="visual-identity">
+          <div class="section-head">
+            <h2>06 Visual Identity</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>Image usage and prompt-ready descriptions</li>
+            <li>Human character style</li>
+            <li>Visual tone and style</li>
+            <li>Layout and composition</li>
+            <li>Graphics system and QA</li>
+          </ul>
+          <h3>Image Direction</h3>
+          <ul>
+            <li>Contemporary Asian professionals</li>
+            <li>Slightly younger and more energetic</li>
+            <li>Natural, respectful, and realistic</li>
+            <li>Bright, open, editorial framing</li>
+          </ul>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>00-summary.md</code></li>
+            <li><code>01-image-usage.md</code></li>
+            <li><code>02-human-character-style.md</code></li>
+            <li><code>03-visual-tone-style.md</code></li>
+            <li><code>04-layout-and-composition.md</code></li>
+            <li><code>05-graphics-system.md</code></li>
+            <li><code>06-do-dont.md</code></li>
+            <li><code>07-examples.md</code></li>
+            <li><code>08-qa-notes.md</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="partners">
+          <div class="section-head">
+            <h2>07 Partners</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>Anaplan</li>
+            <li>Workday</li>
+            <li>monday.com</li>
+            <li>SAP</li>
+            <li>Oracle</li>
+          </ul>
+          <h3>Usage Rule</h3>
+          <p>Use this folder for partner-specific positioning, differentiation, and supporting examples.</p>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>00-summary.md</code></li>
+            <li><code>README.md</code></li>
+            <li><code>01-anaplan.md</code></li>
+            <li><code>02-workday.md</code></li>
+            <li><code>03-monday.md</code></li>
+            <li><code>04-sap.md</code></li>
+            <li><code>05-oracle.md</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="case-studies">
+          <div class="section-head">
+            <h2>08 Case Studies</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>S&OP</li>
+            <li>Trade Promotion</li>
+            <li>Replenishment</li>
+          </ul>
+          <h3>Usage Rule</h3>
+          <p>Use this folder for Novus-specific planning and transformation stories that need concrete proof and a clear differentiation angle.</p>
+          <div class="callout">
+            When expanding later, do not write generic planning copy. Show the business context, what Novus did differently, the delivery model, and the outcome.
+          </div>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>00-summary.md</code></li>
+            <li><code>README.md</code></li>
+            <li><code>01-sop.md</code></li>
+            <li><code>02-trade-promotion.md</code></li>
+            <li><code>03-replenishment.md</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="assets">
+          <div class="section-head">
+            <h2>09 Assets</h2>
+            <span class="tag">complete</span>
+          </div>
+          <h3>What It Covers</h3>
+          <ul>
+            <li>Logo files</li>
+            <li>Image reference files</li>
+            <li>Banner files</li>
+            <li>Reusable exports and variants</li>
+            <li>The actual files used by the system</li>
+          </ul>
+          <h3>Usage Rule</h3>
+          <p>Use this folder when you need the source asset files themselves, not the rules that describe them.</p>
+          <h3>File Map</h3>
+          <ul>
+            <li><code>README.md</code></li>
+            <li><code>01-logo/</code></li>
+            <li><code>02-images/</code></li>
+            <li><code>03-banners/</code></li>
+          </ul>
+        </section>
+
+        <section class="section" id="status">
+          <div class="section-head">
+            <h2>File Status</h2>
+            <span class="tag">complete</span>
+          </div>
+          <p>This umbrella is complete as a navigation layer. The numbered folders remain the operating system.</p>
+        </section>
+
+        <section class="section" id="prompt">
+          <div class="section-head">
+            <h2>AI Usage Prompt</h2>
+            <span class="tag">complete</span>
+          </div>
+          <p>Use this folder as the first stop when working on any Novus brand decision.</p>
+          <ul>
+            <li>Check the most specific source folder first.</li>
+            <li>Prefer the markdown files over the HTML reference.</li>
+            <li>If a decision touches multiple brand layers, check all relevant source folders before writing.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
